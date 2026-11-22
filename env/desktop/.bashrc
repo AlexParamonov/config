@@ -43,4 +43,10 @@ export ROCM_PATH=/opt/rocm
 export PATH=$PATH:/opt/rocm/bin
 
 alias bat=batcat
+
+# Use the GNOME keyring agent; a fresh ssh-agent per shell hides the loaded key.
+if [ -S "/run/user/$(id -u)/keyring/ssh" ]; then
+  export SSH_AUTH_SOCK="/run/user/$(id -u)/keyring/ssh"
+fi
+
 clear

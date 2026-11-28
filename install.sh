@@ -241,6 +241,17 @@ fi
         fi
     fi
 
+# Desktop application configs (link each file individually, never a whole ~/.config tree)
+if [ -f "$SCRIPT_DIR/desktop/foot.ini" ]; then
+    if ask_yes_no "Link foot config (repo/desktop/foot.ini -> ~/.config/foot/foot.ini)?"; then
+        mkdir -p "$HOME/.config/foot"
+        rm -rf "$HOME/.config/foot/foot.ini" 2>/dev/null || true
+        ln -s "$SCRIPT_DIR/desktop/foot.ini" "$HOME/.config/foot/foot.ini"
+        echo "  -> Linked foot.ini to ~/.config/foot/foot.ini"
+        echo "     foot reads the config at startup only: a running foot --server keeps its old config until restarted"
+    fi
+fi
+
 # Select environment
 PS3="Choose available environment: "
 select SELECTED_ENV in $(ls -1A "$ENV_DIR"); do

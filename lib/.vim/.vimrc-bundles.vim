@@ -40,7 +40,9 @@ Plug 'tpope/vim-commentary'
 " Markdown
 Plug 'nelstrom/vim-markdown-folding'
 " Plug 'github/copilot.vim'
-Plug 'ggml-org/llama.vim'
+if has('nvim') || v:version >= 901
+  Plug 'ggml-org/llama.vim'
+endif
 
 " Ruby syntax (polyglot replacement)
 Plug 'vim-ruby/vim-ruby'

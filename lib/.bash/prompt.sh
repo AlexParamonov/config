@@ -11,18 +11,6 @@ function parse_git_branch {
   echo "($branch)"
 }
 
-prompt_directory() {
-  local path='\w'
-  case $PWD in
-    "$LOCAL_DEV_PROMPT_HOME") printf '%s/' '~' ;;
-    "$LOCAL_DEV_PROMPT_HOME"/*) printf '%s/%s/' '~' "${PWD#"$LOCAL_DEV_PROMPT_HOME"/}" ;;
-    *) printf '%s' "${path@P}" ;;
-  esac
-}
-
-prompt_path='\w'
-if [[ -n ${LOCAL_DEV_PROMPT_HOME:-} ]]; then
-  prompt_path="\$(prompt_directory)"
-fi
-export PS1="\t ${prompt_path}${YELLOW}\$(parse_git_branch)${NORMAL}\$ "
-unset prompt_path
+# \w abbreviates $HOME on its own, and a local-dev container shows its state directory at this same
+# host home path, so the working directory needs no rewriting here.
+export PS1="\t \w${YELLOW}\$(parse_git_branch)${NORMAL}\$ "

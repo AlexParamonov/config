@@ -357,7 +357,8 @@ nnoremap <leader>to :cclose<CR>
 autocmd FileType fugitive nnoremap <buffer> dd <Plug>fugitive:dv
 nnoremap <leader>gc :G<CR>
 " nnoremap <leader>gl :G log --graph --decorate --pretty=oneline --abbrev-commit -- %<CR>
-nnoremap <leader>gl :0Gclog<CR>
+nnoremap <leader>gl :Git log -p --follow -- %<CR>
+nnoremap <leader>gls :0Gclog<CR>
 " Search for word under the cursor using git
 nnoremap <leader>gs :Ggrep <C-r><C-w><CR>
 " nnoremap <leader>as :ALEFindReferences<CR>

@@ -22,6 +22,7 @@
 
   # Show files ignored by git:
   ign = ls-files -o -i --exclude-standard
+	c1 = clone --single-branch --filter=blob:none
 [user]
   name = Alexander Paramonov
 	email = 352030+AlexParamonov@users.noreply.github.com

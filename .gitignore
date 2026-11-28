@@ -10,6 +10,7 @@ TAGS
 lib/.config
 lib/.vim/plugged
 tasks/
+nvim/autoload/
 
 ## generic files to ignore
 *~

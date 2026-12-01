@@ -254,6 +254,19 @@ if [ -f "$SCRIPT_DIR/desktop/foot.ini" ]; then
     fi
 fi
 
+# GNOME launcher entries: the overview search reads ~/.local/share/applications
+if compgen -G "$SCRIPT_DIR/desktop/*.desktop" > /dev/null; then
+    if ask_yes_no "Link GNOME launcher entries (repo/desktop/*.desktop -> ~/.local/share/applications/)?"; then
+        mkdir -p "$HOME/.local/share/applications"
+        for desktop_entry in "$SCRIPT_DIR"/desktop/*.desktop; do
+            rm -rf "$HOME/.local/share/applications/$(basename "$desktop_entry")" 2>/dev/null || true
+            ln -s "$desktop_entry" "$HOME/.local/share/applications/$(basename "$desktop_entry")"
+            echo "  -> Linked $(basename "$desktop_entry") to ~/.local/share/applications/"
+        done
+        echo "     gnome-shell notices new entries on its own; log out and in if one stays missing"
+    fi
+fi
+
 # Select environment
 PS3="Choose available environment: "
 select SELECTED_ENV in $(ls -1A "$ENV_DIR"); do

@@ -1,0 +1,18 @@
+# Launcher entry for the light theme, so the GNOME overview finds it next to
+# the packaged "Foot" entries. Installed to ~/.local/share/applications/.
+# Exec gets no shell, no tilde and no bare $: sh -c supplies $HOME (escaped per
+# the desktop-entry spec) so the file stays host-independent. Light windows are
+# their own foot process (footclient has no --config), so the running
+# foot --server is untouched.
+[Desktop Entry]
+Type=Application
+Exec=sh -c "foot --config \\$HOME/.config/foot/foot-light.ini"
+Icon=foot
+Terminal=false
+Categories=System;TerminalEmulator;
+Keywords=shell;prompt;command;commandline;light;theme;
+
+Name=Foot (Light)
+GenericName=Terminal
+Comment=A wayland native terminal emulator (light theme)
+StartupWMClass=foot

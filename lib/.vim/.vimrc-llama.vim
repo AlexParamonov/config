@@ -9,10 +9,20 @@ let g:llama_config = {}
 let g:llama_config.endpoint_fim = 'http://127.0.0.1:8080/infill'
 let g:llama_config.endpoint_inst = 'http://127.0.0.1:8080/v1/chat/completions'
 " --------------------------------------
+" Qwen4 35B A3B (vulkan, dio, MTP) - one model for both lanes
+" FIM goes to /infill, which applies no chat template, so autocomplete never thinks; the proxy stamps
+" the agent's non-thinking sampling (temp 0.7, top_p 0.8, top_k 20, min_p 0, presence 1.5, repeat 1.0)
+" and reasoning_effort none onto that request. Interactive gets reasoning_effort xhigh, deeper than the
+" server default (measured on one prompt: ~1140 reasoning characters at xhigh, ~950 by default).
+"--------------------------------------
+let g:llama_config.model_fim = 'qwen4_35b'
+let g:llama_config.model_inst = 'qwen4_35b'
+
+" --------------------------------------
 " FIM - Granite 32B MoE (rocm, 977/68) - precise
 "--------------------------------------
-let g:llama_config.model_fim = 'fim_granite_32b'
-let g:llama_config.model_inst = 'fim_granite_32b'
+" let g:llama_config.model_fim = 'fim_granite_32b'
+" let g:llama_config.model_inst = 'fim_granite_32b'
 
 " --------------------------------------
 "  9b
@@ -70,7 +80,9 @@ let g:llama_config.t_max_predict_ms = 60000
 " Configuration
 "-------------------------------------
 let g:llama_config.show_info = v:false
-let g:llama_config.inst_temperature = 0.7
+" Qwen4 thinks at temperature 1.0; 0.7 is its non-thinking value and belongs to the completion lane,
+" where the proxy sets it. Override the request's temperature by hand only if 1.0 feels too loose.
+let g:llama_config.inst_temperature = 1.0
 
 " Instruct system prompt (custom: local context only, no cross-file CONTEXT)
 " Structure: contract first, few-shot example in the middle, contract restated last.
